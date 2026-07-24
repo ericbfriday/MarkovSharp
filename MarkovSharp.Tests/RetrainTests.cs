@@ -66,7 +66,7 @@ namespace MarkovSharp.Tests
             model.Learn(ExampleData);
 
             var ex = Assert.Throws<ArgumentException>(() => model.Retrain(retrainDepth));
-            Assert.AreEqual("Invalid argument - retrain level must be a positive integer\r\nParameter name: newLevel", ex.Message);
+            Assert.AreEqual("Invalid argument - retrain level must be a positive integer" + Environment.NewLine + "Parameter name: newLevel", ex.Message);
         }
     }
 }
