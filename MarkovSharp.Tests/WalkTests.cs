@@ -55,7 +55,7 @@ namespace MarkovSharp.Tests
             {
                 var x = model.Walk(lineCount).ToList();
             });
-            Assert.AreEqual("Invalid argument - line count for walk must be a positive integer\r\nParameter name: lines", ex.Message);
+            Assert.AreEqual("Invalid argument - line count for walk must be a positive integer" + Environment.NewLine + "Parameter name: lines", ex.Message);
         }
 
         [TestCase(1)]
@@ -88,7 +88,7 @@ namespace MarkovSharp.Tests
             var results = model.Walk(1000, "This is a line");
             foreach (var result in results)
             {
-                Assert.That(result, Is.StringStarting("This is a line"));
+                Assert.That(result, Does.StartWith("This is a line"));
             }
 
             Assert.AreEqual(results.Count(), results.Distinct().Count());
@@ -116,7 +116,7 @@ namespace MarkovSharp.Tests
             Assert.AreEqual(100, results.Count());
             foreach (var result in results)
             {
-                Assert.That(result, Is.StringStarting("This is a line"));
+                Assert.That(result, Does.StartWith("This is a line"));
             }
         }
     }

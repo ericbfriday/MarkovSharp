@@ -80,17 +80,23 @@ namespace MarkovSharp
         {
             if (ignoreAlreadyLearnt)
             {
-                var newTerms = phrases.Where(s => !SourceLines.Contains(s));
+                var newTerms = phrases.Where(s => !SourceLines.Contains(s)).ToList();
 
                 Logger.Info($"Learning {newTerms.Count()} lines");
                 // For every sentence which hasnt already been learnt, learn it
-                Parallel.ForEach(phrases, Learn);
+                foreach (var phrase in newTerms)
+                {
+                    Learn(phrase);
+                }
             }
             else
             {
                 Logger.Info($"Learning {phrases.Count()} lines");
                 // For every sentence, learn it
-                Parallel.ForEach(phrases, Learn);
+                foreach (var phrase in phrases)
+                {
+                    Learn(phrase);
+                }
             }
         }
 
